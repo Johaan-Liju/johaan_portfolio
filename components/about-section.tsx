@@ -1,50 +1,62 @@
+import { Container } from './container'
+
+const education = [
+  {
+    school: 'Cochin University of Science and Technology (CUSAT)',
+    detail: 'B.Tech in Computer Science and Engineering',
+    when: '2024 – 2028',
+    score: 'CGPA 8.02',
+  },
+  {
+    school: 'Chavara Public School',
+    detail: '12th grade, A1 in all subjects',
+    when: '',
+    score: '94.4%',
+  },
+]
+
 export function AboutSection() {
   return (
-    <section id="about" className="py-20 px-4 bg-background">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <div className="space-y-2">
-          <p className="text-sm font-medium text-muted-foreground tracking-wider uppercase">
-            About Me
+    <Container id="about">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
+        <div className="md:col-span-7 space-y-6">
+          <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.02em] text-foreground">About</h2>
+          <p className="text-lg leading-8 text-foreground">
+            I&apos;m a Computer Science and Engineering student at CUSAT who likes taking projects from an idea to
+            something people use.
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground text-balance">
-            Aspiring Developer & Tech Enthusiast
-          </h2>
+          <p className="leading-7 text-muted-foreground">
+            My work spans production web development, LLM applications and sensor-based embedded systems. Outside
+            class I lead engineering teams, in autonomous drone racing and in bicycle design.
+          </p>
+          <div className="space-y-3 pt-2">
+            <p className="text-sm text-muted-foreground">Languages</p>
+            <div className="flex flex-wrap gap-2">
+              {['English', 'Malayalam', 'French'].map((lang) => (
+                <span key={lang} className="px-3 py-1 text-sm bg-muted text-foreground rounded-md">
+                  {lang}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold text-foreground">Education</h3>
-            <div className="space-y-3">
-              <div className="p-4 rounded-lg border border-border bg-card/50">
-                <p className="font-medium text-foreground">B.Tech in Computer Science & Engineering</p>
-                <p className="text-sm text-muted-foreground">Cochin University of Science and Technology</p>
-                <p className="text-sm text-muted-foreground pt-1">CGPA: 8.02 | Expected Graduation: 2028</p>
-              </div>
-              <div className="p-4 rounded-lg border border-border bg-card/50">
-                <p className="font-medium text-foreground">Class XII - 94%</p>
-                <p className="text-sm text-muted-foreground">CBSE | Distinction in all subjects</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold text-foreground">About Me</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              I&apos;m a Computer Science student passionate about exploring cutting-edge technologies. My journey spans from embedded systems and IoT to artificial intelligence and web development. I thrive in collaborative environments and am always eager to tackle challenging problems with creative solutions.
-            </p>
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-muted-foreground">Languages</p>
-              <div className="flex flex-wrap gap-2">
-                {['English', 'Malayalam', 'French'].map((lang) => (
-                  <span key={lang} className="px-3 py-1 text-sm bg-muted text-muted-foreground rounded-full">
-                    {lang}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+        <div className="md:col-span-5 space-y-4 md:pt-16">
+          <h3 className="text-sm text-muted-foreground">Education</h3>
+          <ul className="divide-y divide-border border-y border-border">
+            {education.map((item) => (
+              <li key={item.school} className="py-5 space-y-1">
+                <p className="font-medium text-foreground">{item.school}</p>
+                <p className="text-sm text-muted-foreground">{item.detail}</p>
+                <p className="flex justify-between gap-4 pt-1 font-mono text-sm tabular-nums text-foreground">
+                  <span>{item.score}</span>
+                  <span className="text-muted-foreground">{item.when}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </section>
+    </Container>
   )
 }

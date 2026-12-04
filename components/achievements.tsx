@@ -1,67 +1,121 @@
-import { Trophy, Award, Users } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { ImageIcon } from 'lucide-react';
+import Image from 'next/image';
 import { Container } from './container';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import Image from 'next/image';
+import { cn } from '@/lib/utils';
+import CountUp from '@/components/reactbits/count-up';
 
-const achievements = [
-    { 
-        icon: <Trophy className="h-10 w-10 text-primary" />,
-        title: 'Foundry 2026 Winner ',
-        description: 'Architected and developed an agentic AI-powered video clipping system adopting a multi-agent pipeline with Ollama and DeepFace, securing first place in the Best Software Track.',
-        images: [
-            { src: '/foundry_1.JPG', alt: 'Foundry Image 1', hint: 'competition' },
-            { src: '/foundry_2.JPG', alt: 'Foundry Image 2', hint: 'clipper' },
-            { src: '/foundry_3.JPG', alt: 'Foundry Image 3', hint: 'clipper' },
-            { src: '/foundry_4.JPG', alt: 'Foundry Image 4', hint: 'clipper' },
-            { src: '/aces_certificate.jpg', alt: 'Foundry Image 5', hint: 'robotics competition' },
-        ]
+type Achievement = {
+    title: string;
+    prize: number;
+    prizeNote?: string;
+    description: string;
+    // To add photos: put the files in /public and list their paths here, e.g. '/achievements/bdc_1.jpg'
+    images: string[];
+};
 
-    }
+const achievements: Achievement[] = [
+    {
+        title: 'Foundry Hackathon, 1st place',
+        prize: 10000,
+        description:
+            'Architected and developed an agentic AI-powered video clipping system adopting a multi-agent pipeline with Ollama and DeepFace, securing first place in the Best Software Track.',
+        images: ['/foundry_1.JPG', '/foundry_2.JPG', '/foundry_3.JPG', '/foundry_4.JPG', '/aces_certificate.jpg'],
+    },
+    {
+        title: 'Bicycle Design Challenge, Rank 1',
+        prize: 30000,
+        prizeNote: 'team prize',
+        description: 'Led Hermes as Team Manager to Rank 1 for Best Overall Performance at the Bicycle Design Challenge (BDC).',
+        images: [],
+    },
+    {
+        title: 'Shark Tank competition, 3rd place',
+        prize: 5000,
+        description: 'Won 3rd place at a Shark Tank competition.',
+        images: [],
+    },
+    {
+        title: 'Debate competition',
+        prize: 15000,
+        description: 'Won ₹15,000 in a debate competition.',
+        images: [],
+    },
+    {
+        title: 'Freelance software',
+        prize: 15000,
+        prizeNote: 'earned',
+        description: 'Built and sold application software to finance and insurance advisors.',
+        images: [],
+    },
 ];
+
+function Photos({ item }: { item: Achievement }) {
+    if (item.images.length === 0) {
+        return (
+            <div className="viewfinder flex aspect-[4/3] items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                <span className="flex items-center gap-2 text-sm">
+                    <ImageIcon className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                    Photo coming soon
+                </span>
+            </div>
+        );
+    }
+    return (
+        <Carousel className="w-full">
+            <CarouselContent>
+                {item.images.map((src, i) => (
+                    <CarouselItem key={src}>
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
+                            <Image src={src} alt={`${item.title}, photo ${i + 1}`} fill className="object-cover" />
+                        </div>
+                    </CarouselItem>
+                ))}
+            </CarouselContent>
+            {item.images.length > 1 && (
+                <>
+                    <CarouselPrevious className="left-3" />
+                    <CarouselNext className="right-3" />
+                </>
+            )}
+        </Carousel>
+    );
+}
 
 export default function Achievements() {
     return (
-        <Container id="achievements" className="relative overflow-hidden">
-            <h2 className="text-3xl font-bold text-center font-headline sm:text-4xl text-primary fade-in-up">
-                Awards & Achievements
-            </h2>
-            <p className="mt-4 text-center text-muted-foreground md:text-lg fade-in-up animation-delay-200">
-                Milestones that mark my dedication and passion for innovation.
-            </p>
-            <div className="mt-12 grid gap-12 md:grid-cols-1">
-                {achievements.map((item, index) => (
-                    <Card key={item.title} className="flex flex-col md:flex-row items-center gap-8 p-6 transition-all duration-300 hover:shadow-lg hover:bg-secondary fade-in-up" style={{ animationDelay: `${200 * (index + 2)}ms` }}>
-                        <div className="md:w-2/3 w-full">
-                            <Carousel className="w-full">
-                                <CarouselContent>
-                                    {item.images.map((image, imgIndex) => (
-                                        <CarouselItem key={imgIndex}>
-                                            <div className="relative w-full h-[400px] overflow-hidden rounded-lg">
-                                                <Image
-                                                    src={image.src}
-                                                    alt={image.alt}
-                                                    fill
-                                                    className="object-cover"
-                                                    data-ai-hint={image.hint}
-                                                />
-                                            </div>
-                                        </CarouselItem>
-                                    ))}
-                                </CarouselContent>
-                                <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2" />
-                                <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2" />
-                            </Carousel>
-                        </div>
-                        <div className="md:w-1/2 w-full">
-                            <div className="flex items-center gap-4 mb-4">
-                                <div className="flex-shrink-0">{item.icon}</div>
-                                <CardTitle className="font-headline text-2xl">{item.title}</CardTitle>
+        <Container id="achievements">
+            <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.02em] text-foreground">Achievements</h2>
+            <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+                {achievements.map((item, index) => {
+                    const featured = index === 0;
+                    return (
+                        <article
+                            key={item.title}
+                            className={cn('grid content-start gap-5', featured && 'md:col-span-2 md:grid-cols-12 md:items-center md:gap-10')}
+                        >
+                            <div className={cn(featured && 'md:col-span-7')}>
+                                <Photos item={item} />
                             </div>
-                            <CardDescription className="text-lg">{item.description}</CardDescription>
-                        </div>
-                    </Card>
-                ))}
+                            <div className={cn('space-y-2', featured && 'md:col-span-5')}>
+                                <p className="flex items-baseline gap-2 text-primary">
+                                    <CountUp
+                                        to={item.prize}
+                                        prefix="₹"
+                                        separator=","
+                                        duration={1.6}
+                                        className={cn('font-mono font-medium tabular-nums', featured ? 'text-4xl' : 'text-2xl')}
+                                    />
+                                    {item.prizeNote && <span className="text-sm text-muted-foreground">{item.prizeNote}</span>}
+                                </p>
+                                <h3 className={cn('font-medium text-foreground', featured ? 'text-2xl' : 'text-lg')}>
+                                    {item.title}
+                                </h3>
+                                <p className="leading-7 text-muted-foreground">{item.description}</p>
+                            </div>
+                        </article>
+                    );
+                })}
             </div>
         </Container>
     );

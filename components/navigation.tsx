@@ -17,6 +17,8 @@ export function Navigation() {
 
   const navLinks = [
     { label: 'About', href: '#about' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Achievements', href: '#achievements' },
     { label: 'Experience', href: '#experience' },
     { label: 'Projects', href: '#projects' },
     { label: 'Contact', href: '#contact' },
@@ -24,25 +26,22 @@ export function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-background/95 backdrop-blur border-b border-border shadow-sm' : 'bg-transparent'
+      className={`fixed top-0 w-full z-50 px-6 transition-colors duration-200 border-b ${
+        isScrolled ? 'bg-background/90 backdrop-blur border-border' : 'dark bg-transparent border-transparent'
       }`}
     >
-      <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-        <a
-          href="#"
-          className="text-xl font-bold text-foreground hover:text-primary transition-colors"
-        >
-          Johaan
+      <div className="max-w-5xl mx-auto h-16 flex items-center justify-between">
+        <a href="#" className="text-base font-semibold text-foreground">
+          Johaan Liju James
         </a>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               {link.label}
             </a>
@@ -54,21 +53,22 @@ export function Navigation() {
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden p-2 rounded-lg hover:bg-muted transition-colors"
           aria-label="Toggle menu"
+          aria-expanded={isOpen}
         >
-          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {isOpen ? <X className="size-5" strokeWidth={1.5} /> : <Menu className="size-5" strokeWidth={1.5} />}
         </button>
       </div>
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur">
-          <div className="max-w-4xl mx-auto px-4 py-4 space-y-3">
+        <div className="md:hidden -mx-6 px-6 border-t border-border bg-background/95 backdrop-blur">
+          <div className="max-w-5xl mx-auto py-4 space-y-1">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="block px-4 py-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
+                className="block px-3 py-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
               >
                 {link.label}
               </a>

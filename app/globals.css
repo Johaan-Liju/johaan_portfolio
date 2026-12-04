@@ -4,25 +4,26 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  /* graphite ramp, one teal accent (PCB solder-mask) */
+  --background: #fafafa;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #171717;
+  --muted: #f4f4f5;
+  --muted-foreground: #525252;
+  --accent: #f4f4f5;
+  --accent-foreground: #171717;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: rgb(23 23 23 / 0.1);
+  --input: rgb(23 23 23 / 0.1);
+  --ring: #0f766e;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -40,25 +41,26 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  /* deep teal-black HUD ramp, used by the hero, projects and footer */
+  --background: #071312;
+  --foreground: #ecf3f1;
+  --card: #0d1f1d;
+  --card-foreground: #ecf3f1;
+  --popover: #0d1f1d;
+  --popover-foreground: #ecf3f1;
+  --primary: #2ee6a6;
+  --primary-foreground: #04201a;
+  --secondary: #12302c;
+  --secondary-foreground: #ecf3f1;
+  --muted: #12302c;
+  --muted-foreground: #9fb8b2;
+  --accent: #12302c;
+  --accent-foreground: #ecf3f1;
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
+  --border: rgb(236 243 241 / 0.12);
+  --input: rgb(236 243 241 / 0.12);
+  --ring: #2ee6a6;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -74,9 +76,23 @@
   --sidebar-ring: oklch(0.439 0 0);
 }
 
+/* solid teal band, used by the contact section */
+.theme-teal {
+  --background: #0f766e;
+  --foreground: #ffffff;
+  --card: #0d6b64;
+  --muted: rgb(255 255 255 / 0.12);
+  --muted-foreground: rgb(255 255 255 / 0.78);
+  --primary: #ffffff;
+  --primary-foreground: #0f766e;
+  --border: rgb(255 255 255 / 0.22);
+  --ring: #ffffff;
+}
+
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-mint: #e6f2ef;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -121,5 +137,28 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* signature detail: viewfinder corners that echo the target cursor */
+  .viewfinder {
+    position: relative;
+  }
+  .viewfinder::after {
+    content: '';
+    position: absolute;
+    inset: var(--vf-inset, 12px);
+    pointer-events: none;
+    background:
+      linear-gradient(currentColor 0 0) left top / 16px 1.5px,
+      linear-gradient(currentColor 0 0) left top / 1.5px 16px,
+      linear-gradient(currentColor 0 0) right top / 16px 1.5px,
+      linear-gradient(currentColor 0 0) right top / 1.5px 16px,
+      linear-gradient(currentColor 0 0) left bottom / 16px 1.5px,
+      linear-gradient(currentColor 0 0) left bottom / 1.5px 16px,
+      linear-gradient(currentColor 0 0) right bottom / 16px 1.5px,
+      linear-gradient(currentColor 0 0) right bottom / 1.5px 16px;
+    background-repeat: no-repeat;
   }
 }

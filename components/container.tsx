@@ -10,10 +10,10 @@ export const Container = React.forwardRef<HTMLElement, ContainerProps>(
     return (
       <Component
         ref={ref}
-        className={cn('py-20 px-4', className)}
+        className={cn('py-24 px-6', className)}
         {...props}
       >
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           {children}
         </div>
       </Component>

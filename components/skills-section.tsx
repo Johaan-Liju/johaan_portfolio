@@ -1,53 +1,33 @@
+import { Container } from './container'
+
+const skillGroups = [
+  { category: 'Languages', skills: 'Python, C/C++, JavaScript' },
+  { category: 'Backend and web', skills: 'FastAPI, Flask, REST APIs, HTML, CSS, JavaScript' },
+  {
+    category: 'AI and data',
+    skills:
+      'Machine learning, LLM applications (Claude API, Ollama), prompt engineering, OCR (Tesseract), PDF parsing (PyMuPDF, pdfplumber), agentic AI',
+  },
+  { category: 'Embedded', skills: 'Arduino, microcontrollers, motion and PIR sensors' },
+  {
+    category: 'Integrations and tools',
+    skills: 'Google Calendar API, WhatsApp Cloud API, FFmpeg, Git, GitHub, Render, Vercel',
+  },
+  { category: 'Core CS', skills: 'Algorithms' },
+]
+
 export function SkillsSection() {
-  const skillGroups = [
-    {
-      category: 'Programming Languages',
-      skills: ['Python', 'C/C++', 'JavaScript', 'HTML/CSS'],
-    },
-    {
-      category: 'Web Development',
-      skills: ['React', 'Next.js', 'UI/UX Design', 'Responsive Design'],
-    },
-    {
-      category: 'AI & Automation',
-      skills: ['Agentic AI', 'Chatbot Integration', 'Machine Learning'],
-    },
-    {
-      category: 'Hardware & Embedded',
-      skills: ['Arduino', 'Sensor Integration', 'Electronics', 'IoT'],
-    },
-  ]
-
   return (
-    <section className="py-20 px-4 bg-muted/30">
-      <div className="max-w-4xl mx-auto space-y-12">
-        <div className="space-y-2">
-          <p className="text-sm font-medium text-muted-foreground tracking-wider uppercase">
-            Skills
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground text-balance">
-            Technical Expertise
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {skillGroups.map((group) => (
-            <div key={group.category} className="p-6 rounded-lg border border-border bg-card">
-              <h3 className="font-semibold text-foreground mb-4">{group.category}</h3>
-              <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-3 py-1.5 text-sm bg-primary/10 text-primary rounded-lg font-medium hover:bg-primary/20 transition-colors"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Container id="skills" className="bg-mint">
+      <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.02em] text-foreground">Skills</h2>
+      <dl className="mt-10 divide-y divide-border border-y border-border">
+        {skillGroups.map((group) => (
+          <div key={group.category} className="grid grid-cols-1 gap-1 py-5 md:grid-cols-12 md:gap-8">
+            <dt className="text-sm leading-7 text-muted-foreground md:col-span-3">{group.category}</dt>
+            <dd className="leading-7 text-foreground md:col-span-9">{group.skills}</dd>
+          </div>
+        ))}
+      </dl>
+    </Container>
   )
 }

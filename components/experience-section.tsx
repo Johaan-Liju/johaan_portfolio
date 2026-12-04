@@ -1,63 +1,71 @@
-export function ExperienceSection() {
-  const experiences = [
-    {
-      role: 'Web Developer & Chatbot Integrator',
-      company: 'CoverFirst.in',
-      year: '2025',
-      description: 'Designed and developed the full website for an insurance services platform. Integrated an AI-powered chatbot to assist users with queries and site navigation. Focused on user-friendly UI/UX and seamless chatbot-to-website communication.',
-      highlights: ['Full Website Design', 'AI Chatbot Integration', 'UI/UX Development'],
-    },
-    {
-      role: 'Intern – Arduino & Sensor Systems',
-      company: 'IFIHomes',
-      year: '2025',
-      description: 'Worked with Arduino microcontrollers and sensor-based systems in a professional setting. Gained hands-on experience integrating sensors for real-time data acquisition and automation. Collaborated on embedded systems projects relevant to smart home technology.',
-      highlights: ['Arduino Development', 'Sensor Integration', 'Smart Home Tech'],
-    },
-  ]
+import { Container } from './container'
 
+type Entry = { role: string; org: string; meta: string; description: string }
+
+const work: Entry[] = [
+  {
+    role: 'Web Developer & Chatbot Integrator',
+    org: 'CoverFirst, an IRDAI-licensed motor insurance brokerage',
+    meta: '2025 – Present',
+    description:
+      'Designed and developed the company website and integrated an AI-powered chatbot for customer queries and navigation. Owned front-end UI/UX and chatbot-to-site integration end to end, and built internal Python tools that automate staff workflows.',
+  },
+  {
+    role: 'Embedded Systems Intern',
+    org: 'IFIHomes, Arduino and sensor-based smart-home technology',
+    meta: '2-week internship',
+    description:
+      'Worked with Arduino microcontrollers and sensors for real-time data acquisition and automation. Collaborated with a team to design motion and PIR sensors for smart-home embedded systems.',
+  },
+]
+
+const leadership: Entry[] = [
+  {
+    role: 'Co-Lead & Project Manager',
+    org: 'Team Singularity (A2RL), autonomous drone racing',
+    meta: 'CUSAT',
+    description:
+      "Co-lead CUSAT's autonomous drone-racing team competing in the A2RL series, coordinating work across robotics and autonomous-flight systems.",
+  },
+  {
+    role: 'Team Manager, formerly Vice-Captain',
+    org: 'Hermes, SAE Bicycle Design',
+    meta: 'CUSAT',
+    description:
+      'Manage the bicycle design team and build for the Bicycle Design Challenge. Lead sponsorship outreach and negotiate branding deliverables.',
+  },
+]
+
+function EntryList({ title, entries }: { title: string; entries: Entry[] }) {
   return (
-    <section id="experience" className="py-20 px-4 bg-background">
-      <div className="max-w-4xl mx-auto space-y-12">
-        <div className="space-y-2">
-          <p className="text-sm font-medium text-muted-foreground tracking-wider uppercase">
-            Experience
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground text-balance">
-            Work Experience
-          </h2>
-        </div>
-
-        <div className="space-y-6">
-          {experiences.map((exp, idx) => (
-            <div
-              key={idx}
-              className="p-6 rounded-lg border border-border bg-card/50 hover:bg-card transition-colors"
-            >
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                <div>
-                  <h3 className="text-xl font-semibold text-foreground">{exp.role}</h3>
-                  <p className="text-muted-foreground">{exp.company}</p>
-                </div>
-                <span className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                  {exp.year}
-                </span>
-              </div>
-              <p className="text-muted-foreground leading-relaxed mb-4">{exp.description}</p>
-              <div className="flex flex-wrap gap-2">
-                {exp.highlights.map((item) => (
-                  <span
-                    key={item}
-                    className="px-3 py-1 text-sm bg-primary/10 text-primary rounded-full"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
+    <div className="space-y-4">
+      <h3 className="text-sm text-muted-foreground">{title}</h3>
+      <ul className="divide-y divide-border border-y border-border">
+        {entries.map((entry) => (
+          <li key={entry.role + entry.org} className="py-6">
+            <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6">
+              <h4 className="text-lg font-medium text-foreground">{entry.role}</h4>
+              <span className="font-mono text-sm tabular-nums text-muted-foreground whitespace-nowrap">
+                {entry.meta}
+              </span>
             </div>
-          ))}
-        </div>
+            <p className="mt-1 text-sm text-muted-foreground">{entry.org}</p>
+            <p className="mt-3 max-w-3xl leading-7 text-foreground/80">{entry.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export function ExperienceSection() {
+  return (
+    <Container id="experience" className="bg-mint">
+      <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.02em] text-foreground">Experience</h2>
+      <div className="mt-10 space-y-12">
+        <EntryList title="Work" entries={work} />
+        <EntryList title="Leadership" entries={leadership} />
       </div>
-    </section>
+    </Container>
   )
 }

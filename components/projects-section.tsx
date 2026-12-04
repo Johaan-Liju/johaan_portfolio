@@ -1,68 +1,83 @@
+import { ArrowUpRight } from 'lucide-react'
+import SpotlightCard from '@/components/reactbits/spotlight-card'
+import { Container } from './container'
+import { cn } from '@/lib/utils'
+
+const projects = [
+  {
+    title: 'Haze AI',
+    when: '2026 – Present',
+    kind: 'Embeddable AI chatbot-as-a-service',
+    href: 'https://hazeai.in',
+    description:
+      "Founded and built a one-script-tag chatbot grounded in each business's own content, with email lead capture, Google Calendar booking and WhatsApp support. One server serves many companies. Cut LLM cost with prompt caching, deployed on Render and Vercel, and acquired a paying customer.",
+    tags: ['FastAPI', 'Claude API', 'Google Calendar API', 'WhatsApp Cloud API', 'Render', 'Vercel'],
+  },
+  {
+    title: 'Premium Comparator',
+    when: '2026',
+    kind: 'Motor insurance quote comparison tool for CoverFirst',
+    href: '',
+    description:
+      'A fully local Python/Flask tool that turns up to 5 motor insurance PDF quotes into a styled side-by-side Excel sheet. Cross-checks two PDF engines, detects 15+ add-ons while rejecting "not opted" mentions, and uses Tesseract OCR for scanned PDFs (about 95% success on ICICI). Cut a roughly 1-hour task to under a minute.',
+    tags: ['Python', 'Flask', 'Tesseract OCR', 'PyMuPDF', 'pdfplumber'],
+  },
+  {
+    title: 'ClipCraft',
+    when: '2026',
+    kind: 'Open-source video clipper',
+    href: '',
+    description:
+      'Finds and cuts scenes from video by dialogue transcription, face detection, or plain-English prompts run locally with Ollama, with a REST API and a React interface.',
+    tags: ['FastAPI', 'React', 'FFmpeg', 'Ollama'],
+  },
+]
+
 export function ProjectsSection() {
-  const projects = [
-    {
-      title: 'AI Study Planner',
-      year: '2026',
-      description: 'An agentic AI-powered study scheduler that creates personalized, efficient study plans.',
-      details:
-        'The system autonomously adapts schedules based on user progress, deadlines, and learning patterns. Demonstrates practical use of AI agents for productivity and academic support.',
-      tags: ['Agentic AI', 'Python', 'Education Tech', 'Automation'],
-    },
-    {
-      title: 'ClipCraft',
-      year: '2026',
-      description: 'A video and content creation tool designed to streamline workflows for creators.',
-      details: 'Built with a focus on automation and efficiency for content creators, enabling faster content production and distribution.',
-      tags: ['Video Editing', 'Automation', 'Content Creation', 'Web App'],
-    },
-    {
-      title: 'Temperature & Humidity Monitoring System',
-      year: '2025',
-      description: 'An Arduino-based system using LM35 sensors for real-time environmental monitoring.',
-      details: 'Built a complete solution for measuring and displaying ambient temperature with analog-to-digital conversion, designed circuit and firmware code for real-time monitoring.',
-      tags: ['Arduino', 'Sensors', 'IoT', 'Electronics', 'C++'],
-    },
-  ]
-
   return (
-    <section id="projects" className="py-20 px-4 bg-muted/30">
-      <div className="max-w-4xl mx-auto space-y-12">
-        <div className="space-y-2">
-          <p className="text-sm font-medium text-muted-foreground tracking-wider uppercase">
-            Portfolio
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground text-balance">
-            Featured Projects
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6">
-          {projects.map((project, idx) => (
-            <div
-              key={idx}
-              className="p-6 md:p-8 rounded-lg border border-border bg-card hover:shadow-md transition-shadow"
-            >
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                <div className="flex-1">
-                  <h3 className="text-2xl font-semibold text-foreground mb-1">{project.title}</h3>
-                  <p className="text-sm text-muted-foreground">{project.year}</p>
-                </div>
-              </div>
-
-              <p className="text-lg text-foreground font-medium mb-3">{project.description}</p>
-              <p className="text-muted-foreground leading-relaxed mb-5">{project.details}</p>
-
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="px-3 py-1 text-sm bg-primary/10 text-primary rounded-full">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+    <Container id="projects" className="dark bg-background">
+      <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.02em] text-foreground">Projects</h2>
+      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {projects.map((project, idx) => (
+          <SpotlightCard
+            key={project.title}
+            theme="dark"
+            spotlightColor="#2ee6a6"
+            intensity={0.35}
+            style={{ '--spotlight-card-surface': 'var(--card)' } as React.CSSProperties}
+            className={cn('flex flex-col gap-4 rounded-2xl p-6 md:p-8', idx === 0 && 'md:col-span-2')}
+          >
+            <div className="flex items-baseline justify-between gap-4">
+              <h3 className={cn('font-medium text-foreground', idx === 0 ? 'text-2xl' : 'text-xl')}>
+                {project.title}
+              </h3>
+              <span className="font-mono text-sm tabular-nums text-muted-foreground whitespace-nowrap">
+                {project.when}
+              </span>
             </div>
-          ))}
-        </div>
+            <p className="-mt-2 text-sm text-muted-foreground">{project.kind}</p>
+            <p className={cn('leading-7 text-foreground/80', idx === 0 && 'max-w-3xl')}>{project.description}</p>
+            <ul className="mt-auto flex flex-wrap gap-2 pt-2">
+              {project.tags.map((tag) => (
+                <li key={tag} className="rounded-md bg-muted px-2 py-1 text-sm text-muted-foreground">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+            {project.href && (
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-1 rounded-md text-sm font-medium text-primary hover:underline underline-offset-4"
+              >
+                {project.href.replace('https://', '')}
+                <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden="true" />
+              </a>
+            )}
+          </SpotlightCard>
+        ))}
       </div>
-    </section>
+    </Container>
   )
 }
