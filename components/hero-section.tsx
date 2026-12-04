@@ -1,16 +1,10 @@
 import Image from 'next/image'
 import SplitText from '@/components/reactbits/split-text'
 import TextType from '@/components/reactbits/text-type'
-import DotGrid from '@/components/reactbits/dot-grid'
 
 export function HeroSection() {
   return (
-    <section className="dark relative isolate overflow-hidden bg-background min-h-svh flex items-center pt-28 pb-16 px-6">
-      {/* interactive dot field: dots light up around the crosshair, click sends a shockwave */}
-      <div className="absolute inset-0 -z-10" aria-hidden="true">
-        <DotGrid dotSize={4} gap={22} baseColor="#17332f" activeColor="#2ee6a6" proximity={150} shockRadius={260} fade={0.5} />
-      </div>
-
+    <section className="dark bg-background min-h-svh flex items-center pt-28 pb-16 px-6">
       <div className="max-w-5xl w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
         <div className="md:col-span-7 space-y-8">
           <div className="space-y-5">
@@ -26,7 +20,7 @@ export function HeroSection() {
             />
             <TextType
               as="p"
-              className="font-mono text-lg text-primary min-h-7"
+              className="font-mono text-lg text-primary min-h-14 sm:min-h-7"
               prefix="> "
               text={[
                 'building Haze AI, an embeddable chatbot',

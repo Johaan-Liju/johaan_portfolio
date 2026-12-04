@@ -38,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`scroll-smooth ${plexSans.variable} ${plexMono.variable}`}>
-      <body className="font-sans antialiased bg-background">
+      <body className="font-sans antialiased bg-background select-none">
         {children}
         <AimCursor />
         {process.env.NODE_ENV === 'production' && <Analytics />}

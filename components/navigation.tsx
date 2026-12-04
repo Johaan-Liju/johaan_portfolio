@@ -26,7 +26,7 @@ export function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 px-6 transition-colors duration-200 border-b ${
+      className={`fixed top-0 w-full z-50 px-6 text-foreground transition-colors duration-200 border-b ${
         isScrolled ? 'bg-background/90 backdrop-blur border-border' : 'dark bg-transparent border-transparent'
       }`}
     >

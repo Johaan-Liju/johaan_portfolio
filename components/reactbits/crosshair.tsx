@@ -24,6 +24,8 @@ export type CrosshairProps = {
   lockColor?: string;
   aimAssist?: boolean;
   outline?: boolean;
+  armLength?: number;
+  lockLabel?: boolean;
   className?: string;
   style?: React.CSSProperties;
 };
@@ -50,6 +52,8 @@ type Settings = {
   lockColor: string;
   aimAssist: boolean;
   outline: boolean;
+  armLength: number;
+  lockLabel: boolean;
 };
 
 const LINE_STYLES: CrosshairLineStyle[] = ['solid', 'dashed', 'dotted'];
@@ -89,6 +93,8 @@ const Crosshair = ({
   lockColor,
   aimAssist = false,
   outline = false,
+  armLength = 0,
+  lockLabel,
   className = '',
   style
 }: CrosshairProps) => {
@@ -109,7 +115,9 @@ const Crosshair = ({
     hideCursor,
     lockColor: lockColor ?? color,
     aimAssist,
-    outline
+    outline,
+    armLength: Math.max(0, armLength),
+    lockLabel: lockLabel ?? showCoordinates
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -265,10 +273,11 @@ const Crosshair = ({
         else ctx.setLineDash([]);
         const x = crisp(state.x, s.thickness);
         const y = crisp(state.y, s.thickness);
-        segment(0, y, x - s.gap, y, true, s);
-        segment(x + s.gap, y, size.w, y, true, s);
-        segment(x, 0, x, y - s.gap, false, s);
-        segment(x, y + s.gap, x, size.h, false, s);
+        const reach = s.armLength > 0 ? s.armLength : Infinity;
+        segment(Math.max(0, x - s.gap - reach), y, x - s.gap, y, true, s);
+        segment(x + s.gap, y, Math.min(size.w, x + s.gap + reach), y, true, s);
+        segment(x, Math.max(0, y - s.gap - reach), x, y - s.gap, false, s);
+        segment(x, y + s.gap, x, Math.min(size.h, y + s.gap + reach), false, s);
         if (s.hideCursor) {
           ctx.fillStyle = rgba(1);
           ctx.beginPath();
@@ -285,7 +294,7 @@ const Crosshair = ({
         const { x, y, w, h, alpha } = state.lock;
         ctx.globalAlpha = alpha * s.opacity;
         brackets(x, y, w, h, 1);
-        if (s.showCoordinates && state.target) {
+        if (s.lockLabel && state.target) {
           const box = state.target.getBoundingClientRect();
           tag(`LOCKED ${Math.round(box.width)}×${Math.round(box.height)}`, x + w / 2, y + h + 8, 'center');
         }

@@ -24,11 +24,12 @@ export function AimCursor() {
       aimAssist
       outline
       hideCursor
-      gap={14}
-      thickness={1}
-      opacity={0.9}
+      gap={5}
+      armLength={8}
+      thickness={2}
+      opacity={0.95}
       smoothing={0.2}
-      fade={0.6}
+      showCoordinates={false}
     />
   )
 }
