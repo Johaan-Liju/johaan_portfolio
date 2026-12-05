@@ -18,7 +18,7 @@ const skillGroups = [
 
 export function SkillsSection() {
   return (
-    <Container id="skills" className="bg-mint">
+    <Container id="skills">
       <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.02em] text-foreground">Skills</h2>
       <dl className="mt-10 divide-y divide-border border-y border-border">
         {skillGroups.map((group) => (

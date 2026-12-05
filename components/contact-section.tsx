@@ -10,7 +10,7 @@ const contactInfo = [
 
 export function ContactSection() {
   return (
-    <Container id="contact" className="theme-teal bg-background">
+    <Container id="contact">
       <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
         <div className="space-y-6 md:col-span-6">
           <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.02em] text-foreground">Contact</h2>

@@ -4,25 +4,25 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* graphite ramp, one teal accent (PCB solder-mask) */
-  --background: #fafafa;
-  --foreground: #171717;
-  --card: #ffffff;
-  --card-foreground: #171717;
-  --popover: #ffffff;
-  --popover-foreground: #171717;
+  /* one neutral page surface for the whole site, one teal accent */
+  --background: #efefec;
+  --foreground: #161616;
+  --card: #f9f9f7;
+  --card-foreground: #161616;
+  --popover: #f9f9f7;
+  --popover-foreground: #161616;
   --primary: #0f766e;
   --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #171717;
-  --muted: #f4f4f5;
-  --muted-foreground: #525252;
-  --accent: #f4f4f5;
-  --accent-foreground: #171717;
+  --secondary: #e5e5e1;
+  --secondary-foreground: #161616;
+  --muted: #e5e5e1;
+  --muted-foreground: #505050;
+  --accent: #e5e5e1;
+  --accent-foreground: #161616;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: rgb(23 23 23 / 0.1);
-  --input: rgb(23 23 23 / 0.1);
+  --border: rgb(22 22 22 / 0.1);
+  --input: rgb(22 22 22 / 0.1);
   --ring: #0f766e;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -76,21 +76,7 @@
   --sidebar-ring: oklch(0.439 0 0);
 }
 
-/* solid teal band, used by the contact section */
-.theme-teal {
-  --background: #0f766e;
-  --foreground: #ffffff;
-  --card: #0d6b64;
-  --muted: rgb(255 255 255 / 0.12);
-  --muted-foreground: rgb(255 255 255 / 0.78);
-  --primary: #ffffff;
-  --primary-foreground: #0f766e;
-  --border: rgb(255 255 255 / 0.22);
-  --ring: #ffffff;
-}
-
 @theme inline {
-  --color-mint: #e6f2ef;
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --color-background: var(--background);
@@ -135,8 +121,14 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* stop touchpad rubber-banding / swipe-to-navigate dragging the whole page */
+  html,
+  body {
+    overscroll-behavior: none;
+  }
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
   }
 }
 

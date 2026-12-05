@@ -22,7 +22,7 @@ export default function Home() {
         <ExperienceSection />
         <ProjectsSection />
         <ContactSection />
-        <footer className="dark bg-background py-8 px-6 border-t border-border">
+        <footer className="py-8 px-6 border-t border-border">
           <div className="max-w-5xl mx-auto text-sm text-muted-foreground">
             <p>&copy; {new Date().getFullYear()} Johaan Liju James</p>
           </div>

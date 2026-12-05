@@ -60,7 +60,7 @@ function EntryList({ title, entries }: { title: string; entries: Entry[] }) {
 
 export function ExperienceSection() {
   return (
-    <Container id="experience" className="bg-mint">
+    <Container id="experience">
       <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.02em] text-foreground">Experience</h2>
       <div className="mt-10 space-y-12">
         <EntryList title="Work" entries={work} />

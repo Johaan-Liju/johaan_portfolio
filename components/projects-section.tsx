@@ -35,15 +35,13 @@ const projects = [
 
 export function ProjectsSection() {
   return (
-    <Container id="projects" className="dark bg-background">
+    <Container id="projects">
       <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.02em] text-foreground">Projects</h2>
       <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
         {projects.map((project, idx) => (
           <SpotlightCard
             key={project.title}
-            theme="dark"
-            spotlightColor="#2ee6a6"
-            intensity={0.35}
+            theme="light"
             style={{ '--spotlight-card-surface': 'var(--card)' } as React.CSSProperties}
             className={cn('flex flex-col gap-4 rounded-2xl p-6 md:p-8', idx === 0 && 'md:col-span-2')}
           >

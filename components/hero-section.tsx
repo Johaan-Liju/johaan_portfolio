@@ -4,7 +4,7 @@ import TextType from '@/components/reactbits/text-type'
 
 export function HeroSection() {
   return (
-    <section className="dark bg-background min-h-svh flex items-center pt-28 pb-16 px-6">
+    <section className="min-h-svh flex items-center pt-28 pb-16 px-6">
       <div className="max-w-5xl w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
         <div className="md:col-span-7 space-y-8">
           <div className="space-y-5">
@@ -50,7 +50,7 @@ export function HeroSection() {
             <a
               href="/Johaan_Liju_James_CV.pdf"
               download="Johaan_Liju_James_CV.pdf"
-              className="inline-flex h-12 items-center rounded-lg border border-border bg-card/60 px-5 font-medium text-foreground backdrop-blur transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex h-12 items-center rounded-lg border border-border bg-card px-5 font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Download resume
             </a>
@@ -58,7 +58,7 @@ export function HeroSection() {
         </div>
 
         <div className="md:col-span-5 flex justify-center md:justify-end">
-          <div className="viewfinder w-full max-w-[320px] text-primary [--vf-inset:-12px]">
+          <div className="viewfinder w-full max-w-[320px] text-foreground [--vf-inset:-12px]">
             <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted">
               <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/johaan-iKLgEHvCMZxk8fHaW9AtqoB8IlQRom.jpg"

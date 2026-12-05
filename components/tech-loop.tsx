@@ -8,7 +8,7 @@ const stack = [
 // Scrolling tech-stack band between the hero and About
 export function TechLoop() {
   return (
-    <div className="dark bg-background border-y border-border py-6 text-muted-foreground">
+    <div className="border-y border-border py-6 text-muted-foreground">
       <LogoLoop
         logos={stack.map((name) => ({ node: <span className="font-mono">{name}</span>, title: name }))}
         speed={60}
